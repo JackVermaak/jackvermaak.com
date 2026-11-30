@@ -2,7 +2,7 @@
 
 [![links](https://github.com/JackVermaak/jackvermaak.com/actions/workflows/links.yml/badge.svg)](https://github.com/JackVermaak/jackvermaak.com/actions/workflows/links.yml)
 
-My personal website, live at [jackvermaak.com](https://jackvermaak.com).
+My personal website: [jackvermaak.com](https://jackvermaak.com).
 
 [![The jackvermaak.com home page](docs/home.png)](https://jackvermaak.com)
 
