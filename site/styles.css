@@ -244,8 +244,6 @@ tr:last-child td { border-bottom: 0; }
 .pager .next { text-align: right; }
 
 /* About */
-.about-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 56px; align-items: start; padding-block: 8px 56px; }
-@media (max-width: 900px) { .about-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
 .skills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; border-top: 1px solid var(--line); }
 .skills > div { padding: 16px 4px; border-bottom: 1px solid var(--line); }
 .skills dt { font: 500 11.5px/1.6 var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
@@ -311,12 +309,11 @@ tr:last-child td { border-bottom: 0; }
 .photos a:hover img { transform: scale(1.03); }
 @media (max-width: 640px) { .photos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .photos .ph { font-size: 10px; } }
 
-.about-single { padding-block: 8px 56px; }
-
 /* Home hero without the facts panel */
 .hero.hero-solo { grid-template-columns: minmax(0, 1fr); }
 .hero.hero-solo .intro { max-width: 40em; }
 
-/* About page: centred introduction and story */
-.about-centre { text-align: center; }
-.about-centre .lede, .about-centre .prose { margin-inline: auto; }
+/* About page: story beside an "at a glance" card; the card goes under the story on small screens */
+.about-article { padding-bottom: 56px; }
+.about-article .spec dl > div { grid-template-columns: 96px minmax(0, 1fr); }
+@media (max-width: 900px) { .about-article .spec { order: 0; } }

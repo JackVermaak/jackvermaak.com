@@ -234,15 +234,25 @@ def projects(root):
 </section>'''
 
 def about(root):
-    return f'''<section class="wrap page-intro about-centre"><p class="crumbs">About</p><h1>About me</h1>
+    glance = [
+        ('Based in', 'NRW, Germany'),
+        ('From', 'South Africa'),
+        ('Studying', 'B.Sc. Infotronic Systems Engineering, Hochschule Rhein-Waal'),
+        ('Looking for', 'A 20-week embedded or software internship from March 2027, in Cape Town or remote'),
+        ('Climbing', f'12+ years, up to V11 (8A). Logbook on <a href="{EIGHTA}" {EXT}>8a.nu &#8599;</a>'),
+        ('Links', f'<a href="/Jack_Vermaak_CV.pdf" {EXT}>CV &#8599;</a> &middot; <a href="{GITHUB}" {EXT}>GitHub &#8599;</a> &middot; <a href="{LINKEDIN}" {EXT}>LinkedIn &#8599;</a>'),
+    ]
+    rows = ''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in glance)
+    return f'''<section class="wrap page-intro"><p class="crumbs">About</p><h1>About me</h1>
 <p class="lede">Engineering student, former ERP consultant and long-time boulderer.</p></section>
-<section class="wrap about-single about-centre">
+<section class="wrap article about-article">
 <div class="prose">
 <p>I am Jack Vermaak, an Infotronic Systems Engineering student at Hochschule Rhein-Waal in Germany. The degree combines electronics, computer engineering and software.</p>
 <p>My main interest is where hardware and software meet: what runs on a microcontroller, what runs on a computer, and how the two communicate. Recent projects include a USB audio controller, a click-to-screen latency tester, a software radio receiver and the electrical system for a hydrogen-powered excavator. On the software side, I have built a 7-day bouldering conditions forecast and a site that shows Adam Ondra's ascents on his own grading scale.</p>
 <p>I grew up in South Africa and spent two and a half years in Cape Town as a Workday ERP consultant before moving to Germany to study. That work taught me to gather requirements from clients, document processes, test changes carefully and resolve data problems.</p>
 <p>Outside of study and work, I have been bouldering for over 12 years, with several outdoor problems up to V11 (8A). My ascents are logged on <a href="{EIGHTA}" {EXT}>8a.nu &#8599;</a>.</p>
 </div>
+<aside class="spec" aria-label="About me at a glance"><div class="spec-head"><span class="label">At a glance</span></div><dl>{rows}</dl></aside>
 </section>
 <section class="wrap section" id="experience">
 <div class="section-head"><h2>Experience</h2><a class="more" href="/Jack_Vermaak_CV.pdf" {EXT}>Full CV &#8599;</a></div>
