@@ -252,7 +252,7 @@ def about(root):
 <p>I grew up in South Africa and spent two and a half years in Cape Town as a Workday ERP consultant before moving to Germany to study. That work taught me to gather requirements from clients, document processes, test changes carefully and resolve data problems.</p>
 <p>Outside of study and work, I have been bouldering for over 12 years, with several outdoor problems up to V11 (8A). My ascents are logged on <a href="{EIGHTA}" {EXT}>8a.nu &#8599;</a>.</p>
 </div>
-<aside class="spec" aria-label="About me at a glance"><div class="spec-head"><span class="label">At a glance</span></div><dl>{rows}</dl></aside>
+<aside class="spec" aria-label="About me at a glance">{img('about-portrait.jpg', 'Jack at night in the forest, lit by a headlamp on his cap and a second lamp clipped to his shirt', 720, 900, lazy=False)}<div class="spec-head"><span class="label">At a glance</span></div><dl>{rows}</dl></aside>
 </section>
 <section class="wrap section" id="experience">
 <div class="section-head"><h2>Experience</h2><a class="more" href="/Jack_Vermaak_CV.pdf" {EXT}>Full CV &#8599;</a></div>
