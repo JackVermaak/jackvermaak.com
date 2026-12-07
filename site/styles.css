@@ -314,7 +314,10 @@ tr:last-child td { border-bottom: 0; }
 .hero.hero-solo .intro { max-width: 40em; }
 
 /* About page: story beside an "at a glance" card; the card goes under the story on small screens */
-.about-article { padding-bottom: 56px; }
+/* The heading sits in the left column, so the card starts level with it */
+.about-article { grid-template-columns: minmax(0, 1fr) 340px; padding-block: 56px; }
+.about-article .page-intro { padding-block: 0 36px; }
+@media (max-width: 900px) { .about-article { grid-template-columns: minmax(0, 1fr); } }
 .about-article .spec dl > div { grid-template-columns: 96px minmax(0, 1fr); }
 .about-article .spec > img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-bottom: 1px solid var(--line); }
 @media (max-width: 900px) { .about-article .spec > img { max-height: 520px; object-position: 50% 30%; } }
