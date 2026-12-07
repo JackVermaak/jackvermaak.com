@@ -39,7 +39,7 @@ jobs:
             --scheme https --scheme http
             --root-dir ${{ github.workspace }}/site
             --exclude-path site/ograder/data.js
-            --exclude "linkedin\.com" --exclude "instagram\.com"
+            --exclude "linkedin\.com" --exclude "instagram\.com" --exclude "8a\.nu"
             --exclude "api\.open-meteo\.com"
             --accept 200,206,429
             --max-retries 3

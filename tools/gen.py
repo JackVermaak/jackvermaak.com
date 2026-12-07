@@ -6,6 +6,7 @@ from figs import LATENCY, SDR, FIRE, FIRE_LEGEND, VR
 EMAIL = 'jackdrcvermaak@gmail.com'
 LINKEDIN = 'https://www.linkedin.com/in/jack-vermaak/'
 GITHUB = 'https://github.com/JackVermaak'
+EIGHTA = 'https://www.8a.nu/user/jack-vermaak-75548/bouldering'
 EXT = 'target="_blank" rel="noopener"'
 # Fonts are self-hosted in site/fonts and declared at the top of styles.css. The two used above the fold are preloaded.
 FONTS = ('<link rel="preload" href="/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>'
@@ -82,7 +83,7 @@ def header(root, cur):
 
 def footer(root):
     return (f'<footer class="site-footer"><div class="wrap"><span>&copy; <span id="year">2026</span> Jack Vermaak &middot; NRW, Germany</span>'
-            f'<nav aria-label="Elsewhere"><a class="ig" href="{INSTAGRAM}" {EXT} aria-label="Instagram, @jack_vermaak">{CAMERA}<span>@jack_vermaak</span></a><a href="{LINKEDIN}" {EXT}>LinkedIn &#8599;</a><a href="{GITHUB}" {EXT}>GitHub &#8599;</a><a href="/Jack_Vermaak_CV.pdf" {EXT}>CV &#8599;</a></nav>'
+            f'<nav aria-label="Elsewhere"><a class="ig" href="{INSTAGRAM}" {EXT} aria-label="Instagram, @jack_vermaak">{CAMERA}<span>@jack_vermaak</span></a><a href="{LINKEDIN}" {EXT}>LinkedIn &#8599;</a><a href="{GITHUB}" {EXT}>GitHub &#8599;</a><a href="{EIGHTA}" {EXT} aria-label="8a.nu, my bouldering logbook">8a.nu &#8599;</a><a href="/Jack_Vermaak_CV.pdf" {EXT}>CV &#8599;</a></nav>'
             f'</div></footer>')
 
 def page(path, title, desc, cur, main, indexed=True):
@@ -240,7 +241,7 @@ def about(root):
 <p>I am Jack Vermaak, an Infotronic Systems Engineering student at Hochschule Rhein-Waal in Germany. The degree combines electronics, computer engineering and software.</p>
 <p>My main interest is where hardware and software meet: what runs on a microcontroller, what runs on a computer, and how the two communicate. Recent projects include a USB audio controller, a click-to-screen latency tester, a software radio receiver and the electrical system for a hydrogen-powered excavator. On the software side, I have built a 7-day bouldering conditions forecast and a site that shows Adam Ondra's ascents on his own grading scale.</p>
 <p>I grew up in South Africa and spent two and a half years in Cape Town as a Workday ERP consultant before moving to Germany to study. That work taught me to gather requirements from clients, document processes, test changes carefully and resolve data problems.</p>
-<p>Outside of study and work, I have been bouldering for over 12 years, with several outdoor problems up to V11 (8A).</p>
+<p>Outside of study and work, I have been bouldering for over 12 years, with several outdoor problems up to V11 (8A). My ascents are logged on <a href="{EIGHTA}" {EXT}>8a.nu &#8599;</a>.</p>
 </div>
 </section>
 <section class="wrap section" id="experience">
