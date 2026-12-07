@@ -6,7 +6,7 @@ from figs import LATENCY, SDR, FIRE, FIRE_LEGEND, VR
 EMAIL = 'jackdrcvermaak@gmail.com'
 LINKEDIN = 'https://www.linkedin.com/in/jack-vermaak/'
 GITHUB = 'https://github.com/JackVermaak'
-EIGHTA = 'https://www.8a.nu/user/jack-vermaak-75548/bouldering'
+EIGHTA = 'https://www.8a.nu/user/jack-vermaak/bouldering'
 EXT = 'target="_blank" rel="noopener"'
 # Fonts are self-hosted in site/fonts and declared at the top of styles.css. The two used above the fold are preloaded.
 FONTS = ('<link rel="preload" href="/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>'
