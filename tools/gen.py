@@ -119,6 +119,9 @@ PROJECTS = [
  ('projects/battleships.html', '2024', 'University', 'Battleships',
   'Multiplayer Battleships over TCP, played in the terminal, rebuilt since the course with computer players and tests.',
   'Python &middot; asyncio &middot; TCP'),
+ ('projects/night-shift.html', '2026', 'Personal', 'Night shift',
+  'An agent pipeline that plans, writes, tests and reviews code overnight on my own PC, using only local AI models.',
+  'llama.cpp &middot; Qwen &middot; gpt-oss &middot; Bash'),
  ('/ograder/', '2026', 'Personal', 'O-Grader',
   'Shows Adam Ondra\'s ascents on his O-grade scale, using scraped ascent data, with an estimator for any grade.',
   'Cloudflare Workers &middot; scraped data'),
@@ -130,7 +133,7 @@ PROJECTS = [
   'TYPO3 v13 &middot; PHP &middot; Git'),
 ]
 
-DISPLAY = ['synapse.nrw', 'Friction Forecast', 'O-Grader', 'Pico MixPad', 'Pico Latency Tester', 'Hydrogen-powered excavator',
+DISPLAY = ['Night shift', 'synapse.nrw', 'Friction Forecast', 'O-Grader', 'Pico MixPad', 'Pico Latency Tester', 'Hydrogen-powered excavator',
            'Software-defined radio receiver', 'Forest fire spread simulation', 'Battleships', 'Virtual reality card game']
 SORTED = sorted(PROJECTS, key=lambda p: DISPLAY.index(p[3]))
 FEATURED = [p for p in PROJECTS if p[3] in ('Pico MixPad', 'Pico Latency Tester', 'Hydrogen-powered excavator')]
@@ -150,7 +153,6 @@ BENCH = [
  ('In progress and planned', [
    ('Steam balance finder', 'In progress', 'A site that finds CS2 skins on third-party markets that sell for more on the Steam market, after Steam\'s 15% fee.'),
    ('Homelab', 'In progress', 'An old PC turned Linux server for self-hosting, Docker and network services.'),
-   ('Local AI game builder', 'In progress', 'A setup that lets local AI models build and test a small game overnight on my own hardware.'),
    ('Finger strength trainer', 'Planned', 'A training app for finger-strength tests. It starts with my WH-C06 crane scale over Bluetooth, then moves to a cheap crane scale rebuilt with a Raspberry Pi Pico 2 W and a fast load-cell amplifier. It runs my own protocols (max hangs, one-arm lifts, repeaters and critical force), detects reps automatically and tracks progress over time. The Pico version reads force more than 80 times a second, fast enough to measure rate of force development, a feature commercial alternatives charge over &euro;100 for.'),
    ('Pico MixPad v2', 'Planned', 'A custom circuit board with hot-swap key sockets in place of the hand wiring.'),
    ('CS2 second-screen companion', 'Planned', 'A second-screen site for CS2 that automatically shows the key smoke lineups and minimap callouts for your current map and side.'),
@@ -438,6 +440,49 @@ def battleships(root):
     return proj(root, 6, 'Battleships for several players over a network, played in the terminal.', facts, body,
                 [('Code on GitHub', REPOS['Battleships'])])
 
+def nightshift(root):
+    body = '''<figure>
+<p class="chain-label">Plan</p>
+<ul class="chain"><li class="hi">Roadmap</li><li>Planner</li><li>Task check</li></ul>
+<p class="chain-label">Build</p>
+<ul class="chain"><li>Coder</li><li>Tests, types, lint</li><li>Code review</li><li>Attacker</li><li>Blind testers</li></ul>
+<p class="chain-label">Morning</p>
+<ul class="chain"><li>Pull request</li><li>08:00 summary</li><li class="hi">My review</li></ul>
+<figcaption>One task through the night shift. The highlighted steps are mine; everything else runs on local models. A failed check sends the work back to the coder with notes, and after three failed tries the task is parked for me.</figcaption>
+</figure>
+<p>I am building a top-down zombie survival game on my own, and my PC sits idle every night. The night shift puts it to work: while I sleep, it plans tasks from my roadmap, writes the code, tests it, reviews it and opens one pull request for me to check in the morning. It uses only local models, so there is no cloud bill, and I wanted to find out what small models can really do.</p>
+<h2>How a night runs</h2>
+<ol>
+<li>A planner model turns the next roadmap item into tasks: a spec, an acceptance test and a reference solution for each. A task only counts if its test fails on today's code and passes with the reference.</li>
+<li>The coder writes the code. Every test, the type check and lint must pass, and it may only change the files its task allows.</li>
+<li>A reviewer checks the code against the spec. A second model, an attacker, gets the full source and tries to break the project's design rules.</li>
+<li>Two blind testers write their own tests from the spec without seeing the code, and two judges decide whether a failing test means the code or the tester is wrong.</li>
+<li>At 08:00 my phone gets a summary, with any questions the night shift could not decide.</li>
+</ol>
+<p>The models are Qwen3.6-35B-A3B and gpt-oss-20b, run with llama.cpp on an RTX 5070 Ti with 16 GB. Only one fits at a time, so a Windows launcher swaps them when a step needs the other one.</p>
+<h2>Progress</h2>
+<div class="table-scroll"><table><thead><tr><th>Run</th><th>Done</th><th>What happened, and what I changed</th></tr></thead><tbody>
+<tr><td>7 Dec, 00:24&ndash;09:07</td><td>5</td><td>The first full night. It fixed the bugs from my review, then planned and built movement, doors, time costs for actions and a noise table. Planning took 4.5 of the 8.7 hours: most rejected tasks depended on an earlier one that had failed. The blind testers caught nothing.</td></tr>
+<tr><td>6 Dec, daytime test</td><td>2</td><td>The first run that planned its own tasks start to finish. My review found two bugs no check caught, so I added invariant tests, an attacking reviewer and a checklist of every bug that has got through. On its first run, the invariant test found a third bug nobody had spotted.</td></tr>
+<tr><td>6 Dec, night</td><td>0</td><td>Ended after 33 minutes: the planner wrote its task files in the wrong format and then moved them where they were not found. The night shift now repairs the format, retries planning, and has hand-written fallback tasks.</td></tr>
+<tr><td>4&ndash;5 Dec, night</td><td>1</td><td>The model comparison ran again. Re-scored the next day, gpt-oss and Qwen together caught 13 of 18 planted and real bugs, every bug any model caught, so I dropped Gemma, the third model.</td></tr>
+<tr><td>4 Dec, early morning</td><td>1</td><td>The first model comparison was mostly unreadable: the models wrote their file markers slightly differently and my parser was too strict.</td></tr>
+<tr><td>4 Dec, night</td><td>3</td><td>The planner added its first tasks and the night shift built one of them. The night stopped at 02:14 when loading a model took longer than a 30-second safety limit.</td></tr>
+<tr><td>3 Dec, night</td><td>8</td><td>The first unattended night: 8 tasks, 320 tests. Comparing the code with my own reference version found two gaps in my specs.</td></tr>
+<tr><td>2 Dec, watched</td><td>1</td><td>The first task passed every test and the AI review, yet I found two bugs reading it: the random number generator was not the algorithm the spec named, and nested random streams repeated each other.</td></tr>
+</tbody></table></div>
+<h2>What broke, and what I changed</h2>
+<p><strong>Passing tests are not enough.</strong> Green tests and an AI reviewer's approval let 10 bugs through to my morning review. I log each one with how it was found and turn it into a permanent check: a test where possible, otherwise an item on a checklist that the planner and reviewers must go through.</p>
+<p><strong>Measure the checks, do not trust them.</strong> The blind testers caught 13 of 18 planted and real bugs in a controlled test, but none on real tasks, because rewriting a large file from a spec is too much for these models. A simple invariant test, which throws hundreds of random commands at the simulation, found a bug on its first run. I am now redesigning the testers rather than keeping them on faith.</p>
+<p><strong>Be strict about behaviour, lenient about format.</strong> Several failures came from my own checks rejecting good work over formatting: a file marker, a bold verdict line, strict type checks on throwaway test code. The night shift now repairs format and stays strict about what the code does.</p>
+<h2>How I built it</h2>
+<p>I designed the night shift and built it with Claude, Anthropic's AI model, as my coding agent; Claude wrote most of the code. I set up and benchmark the hardware, review every pull request, read the logs after each night and decide what changes next.</p>
+<h2>Next steps</h2>
+<p>Planning one task at a time, with the planner running the same checks on its own tasks before handing them over. Testing the blind testers against deliberately broken code to decide whether they stay. Later, a public version called Graveshift that anyone can run on their own PC.</p>'''
+    facts = [('Year', '2026'), ('Type', 'Personal project'), ('Status', 'In progress'), ('Models', 'Qwen3.6-35B-A3B, gpt-oss-20b'), ('Runs on', 'llama.cpp, Windows and WSL'), ('GPU', 'RTX 5070 Ti, 16 GB'),
+             ('So far', '7 runs, 21 tasks done, 95% first try'), ('Tests', '723 passing'), ('Electricity', 'About &euro;0.13 a night for the GPU'), ('Code', 'Private for now')]
+    return proj(root, 7, 'An agent pipeline that plans, writes, tests and reviews code overnight on my own PC, using only local AI models.', facts, body)
+
 def notfound(root):
     return f'''<section class="wrap page-intro"><p class="crumbs">Error 404</p><h1>Page not found</h1>
 <p class="lede">There is nothing at this address. The page may have moved, or the link may have a typo.</p>
@@ -455,6 +500,7 @@ PAGES = [
  page('projects/sdr-receiver.html', 'Software-defined radio receiver | Jack Vermaak', 'A 4-PAM software radio receiver in MATLAB.', 'Projects', sdr),
  page('projects/fire-simulation.html', 'Forest fire spread simulation | Jack Vermaak', 'A wildfire spread model in Python.', 'Projects', fire),
  page('projects/vr-card-game.html', 'Virtual reality card game | Jack Vermaak', 'A VR card duel game built in Unity.', 'Projects', vr),
+ page('projects/night-shift.html', 'Night shift | Jack Vermaak', 'An agent pipeline that builds and tests code overnight with local AI models.', 'Projects', nightshift),
  page('projects/battleships.html', 'Battleships | Jack Vermaak', 'A multiplayer Battleships game over TCP in Python, with computer players.', 'Projects', battleships),
  page('404.html', 'Page not found | Jack Vermaak', 'This page does not exist.', None, notfound, indexed=False),
 ]

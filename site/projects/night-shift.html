@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Night shift | Jack Vermaak</title>
+<meta name="description" content="An agent pipeline that builds and tests code overnight with local AI models.">
+<link rel="canonical" href="https://jackvermaak.com/projects/night-shift">
+<meta property="og:url" content="https://jackvermaak.com/projects/night-shift">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jack Vermaak">
+<meta property="og:title" content="Night shift | Jack Vermaak">
+<meta property="og:description" content="An agent pipeline that builds and tests code overnight with local AI models.">
+<meta property="og:image" content="https://jackvermaak.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Jack Vermaak: engineering student, software, hardware and electronics">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/styles.css?v=dc2cc142">
+<link rel="preload" href="/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
+<script src="/site.js?v=da0adf41" defer></script>
+</head>
+<body>
+<header class="site-header"><div class="wrap"><a class="wordmark" href="/">Jack Vermaak</a><div class="header-right"><nav class="site-nav" aria-label="Main"><a href="/">Home</a><a href="/projects" aria-current="page">Projects</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/Jack_Vermaak_CV.pdf" target="_blank" rel="noopener">CV &#8599;</a></nav><button class="icon-btn theme-toggle" type="button" aria-label="Switch theme"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button><button class="icon-btn menu-toggle" type="button" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></div></header>
+<main>
+<section class="wrap page-intro"><p class="crumbs"><a href="/projects">Projects</a> / Personal / 2026</p>
+<h1>Night shift</h1><p class="lede">An agent pipeline that plans, writes, tests and reviews code overnight on my own PC, using only local AI models.</p></section>
+<section class="wrap article">
+<div class="prose"><figure>
+<p class="chain-label">Plan</p>
+<ul class="chain"><li class="hi">Roadmap</li><li>Planner</li><li>Task check</li></ul>
+<p class="chain-label">Build</p>
+<ul class="chain"><li>Coder</li><li>Tests, types, lint</li><li>Code review</li><li>Attacker</li><li>Blind testers</li></ul>
+<p class="chain-label">Morning</p>
+<ul class="chain"><li>Pull request</li><li>08:00 summary</li><li class="hi">My review</li></ul>
+<figcaption>One task through the night shift. The highlighted steps are mine; everything else runs on local models. A failed check sends the work back to the coder with notes, and after three failed tries the task is parked for me.</figcaption>
+</figure>
+<p>I am building a top-down zombie survival game on my own, and my PC sits idle every night. The night shift puts it to work: while I sleep, it plans tasks from my roadmap, writes the code, tests it, reviews it and opens one pull request for me to check in the morning. It uses only local models, so there is no cloud bill, and I wanted to find out what small models can really do.</p>
+<h2>How a night runs</h2>
+<ol>
+<li>A planner model turns the next roadmap item into tasks: a spec, an acceptance test and a reference solution for each. A task only counts if its test fails on today's code and passes with the reference.</li>
+<li>The coder writes the code. Every test, the type check and lint must pass, and it may only change the files its task allows.</li>
+<li>A reviewer checks the code against the spec. A second model, an attacker, gets the full source and tries to break the project's design rules.</li>
+<li>Two blind testers write their own tests from the spec without seeing the code, and two judges decide whether a failing test means the code or the tester is wrong.</li>
+<li>At 08:00 my phone gets a summary, with any questions the night shift could not decide.</li>
+</ol>
+<p>The models are Qwen3.6-35B-A3B and gpt-oss-20b, run with llama.cpp on an RTX 5070 Ti with 16 GB. Only one fits at a time, so a Windows launcher swaps them when a step needs the other one.</p>
+<h2>Progress</h2>
+<div class="table-scroll"><table><thead><tr><th>Run</th><th>Done</th><th>What happened, and what I changed</th></tr></thead><tbody>
+<tr><td>7 Dec, 00:24&ndash;09:07</td><td>5</td><td>The first full night. It fixed the bugs from my review, then planned and built movement, doors, time costs for actions and a noise table. Planning took 4.5 of the 8.7 hours: most rejected tasks depended on an earlier one that had failed. The blind testers caught nothing.</td></tr>
+<tr><td>6 Dec, daytime test</td><td>2</td><td>The first run that planned its own tasks start to finish. My review found two bugs no check caught, so I added invariant tests, an attacking reviewer and a checklist of every bug that has got through. On its first run, the invariant test found a third bug nobody had spotted.</td></tr>
+<tr><td>6 Dec, night</td><td>0</td><td>Ended after 33 minutes: the planner wrote its task files in the wrong format and then moved them where they were not found. The night shift now repairs the format, retries planning, and has hand-written fallback tasks.</td></tr>
+<tr><td>4&ndash;5 Dec, night</td><td>1</td><td>The model comparison ran again. Re-scored the next day, gpt-oss and Qwen together caught 13 of 18 planted and real bugs, every bug any model caught, so I dropped Gemma, the third model.</td></tr>
+<tr><td>4 Dec, early morning</td><td>1</td><td>The first model comparison was mostly unreadable: the models wrote their file markers slightly differently and my parser was too strict.</td></tr>
+<tr><td>4 Dec, night</td><td>3</td><td>The planner added its first tasks and the night shift built one of them. The night stopped at 02:14 when loading a model took longer than a 30-second safety limit.</td></tr>
+<tr><td>3 Dec, night</td><td>8</td><td>The first unattended night: 8 tasks, 320 tests. Comparing the code with my own reference version found two gaps in my specs.</td></tr>
+<tr><td>2 Dec, watched</td><td>1</td><td>The first task passed every test and the AI review, yet I found two bugs reading it: the random number generator was not the algorithm the spec named, and nested random streams repeated each other.</td></tr>
+</tbody></table></div>
+<h2>What broke, and what I changed</h2>
+<p><strong>Passing tests are not enough.</strong> Green tests and an AI reviewer's approval let 10 bugs through to my morning review. I log each one with how it was found and turn it into a permanent check: a test where possible, otherwise an item on a checklist that the planner and reviewers must go through.</p>
+<p><strong>Measure the checks, do not trust them.</strong> The blind testers caught 13 of 18 planted and real bugs in a controlled test, but none on real tasks, because rewriting a large file from a spec is too much for these models. A simple invariant test, which throws hundreds of random commands at the simulation, found a bug on its first run. I am now redesigning the testers rather than keeping them on faith.</p>
+<p><strong>Be strict about behaviour, lenient about format.</strong> Several failures came from my own checks rejecting good work over formatting: a file marker, a bold verdict line, strict type checks on throwaway test code. The night shift now repairs format and stays strict about what the code does.</p>
+<h2>How I built it</h2>
+<p>I designed the night shift and built it with Claude, Anthropic's AI model, as my coding agent; Claude wrote most of the code. I set up and benchmark the hardware, review every pull request, read the logs after each night and decide what changes next.</p>
+<h2>Next steps</h2>
+<p>Planning one task at a time, with the planner running the same checks on its own tasks before handing them over. Testing the blind testers against deliberately broken code to decide whether they stay. Later, a public version called Graveshift that anyone can run on their own PC.</p></div>
+<aside class="spec" aria-label="Project details"><div class="spec-head"><span class="label">Spec sheet</span></div><dl><div><dt>Year</dt><dd>2026</dd></div><div><dt>Type</dt><dd>Personal project</dd></div><div><dt>Status</dt><dd>In progress</dd></div><div><dt>Models</dt><dd>Qwen3.6-35B-A3B, gpt-oss-20b</dd></div><div><dt>Runs on</dt><dd>llama.cpp, Windows and WSL</dd></div><div><dt>GPU</dt><dd>RTX 5070 Ti, 16 GB</dd></div><div><dt>So far</dt><dd>7 runs, 21 tasks done, 95% first try</dd></div><div><dt>Tests</dt><dd>723 passing</dd></div><div><dt>Electricity</dt><dd>About &euro;0.13 a night for the GPU</dd></div><div><dt>Code</dt><dd>Private for now</dd></div></dl></aside>
+</section>
+<nav class="wrap pager" aria-label="More projects"><a class="prev" href="/projects/battleships"><span class="label">&larr; Previous</span><strong>Battleships</strong></a><a class="next" href="/ograder/"><span class="label">Next &rarr;</span><strong>O-Grader</strong></a></nav>
+</main>
+<footer class="site-footer"><div class="wrap"><span>&copy; <span id="year">2026</span> Jack Vermaak &middot; NRW, Germany</span><nav aria-label="Elsewhere"><a class="ig" href="https://www.instagram.com/jack_vermaak/" target="_blank" rel="noopener" aria-label="Instagram, @jack_vermaak"><span class="ico ig-ico" aria-hidden="true"></span><span>@jack_vermaak</span></a><a href="https://www.linkedin.com/in/jack-vermaak/" target="_blank" rel="noopener">LinkedIn &#8599;</a><a href="https://github.com/JackVermaak" target="_blank" rel="noopener">GitHub &#8599;</a><a href="https://www.8a.nu/user/jack-vermaak/bouldering" target="_blank" rel="noopener" aria-label="8a.nu, my bouldering logbook">8a.nu &#8599;</a><a href="/Jack_Vermaak_CV.pdf" target="_blank" rel="noopener">CV &#8599;</a></nav></div></footer>
+</body>
+</html>
