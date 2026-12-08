@@ -440,8 +440,44 @@ def battleships(root):
     return proj(root, 6, 'Battleships for several players over a network, played in the terminal.', facts, body,
                 [('Code on GitHub', REPOS['Battleships'])])
 
+# The night shift's run log, oldest first. Add a line after each run; weeks (Monday to Sunday) and tabs follow.
+NIGHTLY = [
+ ('2026-12-02', '2 Dec, watched', 1, 'The first task passed every test and the AI review, yet I found two bugs reading it: the random number generator was not the algorithm the spec named, and nested random streams repeated each other.'),
+ ('2026-12-03', '3 Dec, night', 8, 'The first unattended night: 8 tasks, 320 tests. Comparing the code with my own reference version found two gaps in my specs.'),
+ ('2026-12-04', '4 Dec, night', 3, 'The planner added its first tasks and the night shift built one of them. The night stopped at 02:14 when loading a model took longer than a 30-second safety limit.'),
+ ('2026-12-04', '4 Dec, early morning', 1, 'The first model comparison was mostly unreadable: the models wrote their file markers slightly differently and my parser was too strict.'),
+ ('2026-12-04', '4&ndash;5 Dec, night', 1, 'The model comparison ran again. Re-scored the next day, gpt-oss and Qwen together caught 13 of 18 planted and real bugs, every bug any model caught, so I dropped Gemma, the third model.'),
+ ('2026-12-06', '6 Dec, night', 0, 'Ended after 33 minutes: the planner wrote its task files in the wrong format and then moved them where they were not found. The night shift now repairs the format, retries planning, and has hand-written fallback tasks.'),
+ ('2026-12-06', '6 Dec, daytime test', 2, 'The first run that planned its own tasks start to finish. My review found two bugs no check caught, so I added invariant tests, an attacking reviewer and a checklist of every bug that has got through. On its first run, the invariant test found a third bug nobody had spotted.'),
+ ('2026-12-07', '7 Dec, 00:24&ndash;09:07', 5, 'The first full night. It fixed the bugs from my review, then planned and built movement, doors, time costs for actions and a noise table. Planning took 4.5 of the 8.7 hours: most rejected tasks depended on an earlier one that had failed. The blind testers caught nothing.'),
+]
+
+def nightly_log():
+    """The run log as a collapsed section with one tab per week (Monday to Sunday), oldest first.
+    site.js turns the week buttons into tabs; without JavaScript every week shows."""
+    import datetime as dt
+    weeks = {}
+    for iso, when, done, text in NIGHTLY:
+        d = dt.date.fromisoformat(iso)
+        weeks.setdefault(d - dt.timedelta(days=d.weekday()), []).append((when, done, text))
+    def span(mon):
+        sun = mon + dt.timedelta(days=6)
+        first = f'{mon.day} {mon:%b}' if mon.month != sun.month else str(mon.day)
+        return f'{first}&ndash;{sun.day} {sun:%b}'
+    tabs, panels = '', ''
+    for n, (mon, rows) in enumerate(sorted(weeks.items()), 1):
+        sel = 'true' if n == 1 else 'false'
+        tabs += (f'<button class="chip" type="button" role="tab" id="week-{n}-tab" aria-controls="week-{n}" aria-selected="{sel}"'
+                 f'{"" if n == 1 else " tabindex=" + chr(34) + "-1" + chr(34)}>Week {n}<span class="n">{span(mon)}</span></button>')
+        trs = ''.join(f'<tr><td>{w}</td><td>{d}</td><td>{t}</td></tr>' for w, d, t in rows)
+        panels += (f'<div class="table-scroll" role="tabpanel" id="week-{n}" aria-labelledby="week-{n}-tab" tabindex="0"><table>'
+                   f'<thead><tr><th>Run</th><th>Done</th><th>What happened, and what I changed</th></tr></thead><tbody>{trs}</tbody></table></div>')
+    return (f'<details class="log" id="nightly-log"><summary><h2>Nightly log</h2>'
+            f'<span class="label">{len(NIGHTLY)} runs &middot; {len(weeks)} weeks</span></summary>'
+            f'<div class="filters tabs" role="tablist" aria-label="Weeks">{tabs}</div>{panels}</details>')
+
 def nightshift(root):
-    body = '''<figure>
+    body = f'''<figure>
 <p class="chain-label">Plan</p>
 <ul class="chain"><li class="hi">Roadmap</li><li>Planner</li><li>Task check</li></ul>
 <p class="chain-label">Build</p>
@@ -460,17 +496,7 @@ def nightshift(root):
 <li>At 08:00 my phone gets a summary, with any questions the night shift could not decide.</li>
 </ol>
 <p>The models are Qwen3.6-35B-A3B and gpt-oss-20b, run with llama.cpp on an RTX 5070 Ti with 16 GB. Only one fits at a time, so a Windows launcher swaps them when a step needs the other one.</p>
-<h2>Progress</h2>
-<div class="table-scroll"><table><thead><tr><th>Run</th><th>Done</th><th>What happened, and what I changed</th></tr></thead><tbody>
-<tr><td>7 Dec, 00:24&ndash;09:07</td><td>5</td><td>The first full night. It fixed the bugs from my review, then planned and built movement, doors, time costs for actions and a noise table. Planning took 4.5 of the 8.7 hours: most rejected tasks depended on an earlier one that had failed. The blind testers caught nothing.</td></tr>
-<tr><td>6 Dec, daytime test</td><td>2</td><td>The first run that planned its own tasks start to finish. My review found two bugs no check caught, so I added invariant tests, an attacking reviewer and a checklist of every bug that has got through. On its first run, the invariant test found a third bug nobody had spotted.</td></tr>
-<tr><td>6 Dec, night</td><td>0</td><td>Ended after 33 minutes: the planner wrote its task files in the wrong format and then moved them where they were not found. The night shift now repairs the format, retries planning, and has hand-written fallback tasks.</td></tr>
-<tr><td>4&ndash;5 Dec, night</td><td>1</td><td>The model comparison ran again. Re-scored the next day, gpt-oss and Qwen together caught 13 of 18 planted and real bugs, every bug any model caught, so I dropped Gemma, the third model.</td></tr>
-<tr><td>4 Dec, early morning</td><td>1</td><td>The first model comparison was mostly unreadable: the models wrote their file markers slightly differently and my parser was too strict.</td></tr>
-<tr><td>4 Dec, night</td><td>3</td><td>The planner added its first tasks and the night shift built one of them. The night stopped at 02:14 when loading a model took longer than a 30-second safety limit.</td></tr>
-<tr><td>3 Dec, night</td><td>8</td><td>The first unattended night: 8 tasks, 320 tests. Comparing the code with my own reference version found two gaps in my specs.</td></tr>
-<tr><td>2 Dec, watched</td><td>1</td><td>The first task passed every test and the AI review, yet I found two bugs reading it: the random number generator was not the algorithm the spec named, and nested random streams repeated each other.</td></tr>
-</tbody></table></div>
+{nightly_log()}
 <h2>What broke, and what I changed</h2>
 <p><strong>Passing tests are not enough.</strong> Green tests and an AI reviewer's approval let 10 bugs through to my morning review. I log each one with how it was found and turn it into a permanent check: a test where possible, otherwise an item on a checklist that the planner and reviewers must go through.</p>
 <p><strong>Measure the checks, do not trust them.</strong> The blind testers caught 13 of 18 planted and real bugs in a controlled test, but none on real tasks, because rewriting a large file from a spec is too much for these models. A simple invariant test, which throws hundreds of random commands at the simulation, found a bug on its first run. I am now redesigning the testers rather than keeping them on faith.</p>
@@ -480,7 +506,7 @@ def nightshift(root):
 <h2>Next steps</h2>
 <p>Planning one task at a time, with the planner running the same checks on its own tasks before handing them over. Testing the blind testers against deliberately broken code to decide whether they stay. Later, a public version called Graveshift that anyone can run on their own PC.</p>'''
     facts = [('Year', '2026'), ('Type', 'Personal project'), ('Status', 'In progress'), ('Models', 'Qwen3.6-35B-A3B, gpt-oss-20b'), ('Runs on', 'llama.cpp, Windows and WSL'), ('GPU', 'RTX 5070 Ti, 16 GB'),
-             ('So far', '7 runs, 21 tasks done, 95% first try'), ('Tests', '723 passing'), ('Electricity', 'About &euro;0.13 a night for the GPU'), ('Code', 'Private for now')]
+             ('So far', '8 runs, 21 tasks done, 95% first try'), ('Tests', '723 passing'), ('Electricity', 'About &euro;0.13 a night for the GPU'), ('Code', 'Private for now')]
     return proj(root, 7, 'An agent pipeline that plans, writes, tests and reviews code overnight on my own PC, using only local AI models.', facts, body)
 
 def notfound(root):

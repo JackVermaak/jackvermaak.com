@@ -65,6 +65,32 @@
     });
   });
 
+  // Week tabs in the night shift's log: one week shows at a time; arrow keys move between tabs.
+  document.querySelectorAll('[role="tablist"]').forEach(function (list) {
+    var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
+    function select(tab, focus) {
+      tabs.forEach(function (t) {
+        var on = t === tab, panel = document.getElementById(t.getAttribute('aria-controls'));
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        if (panel) panel.hidden = !on;
+      });
+      if (focus) tab.focus();
+    }
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener('click', function () { select(tab, false); });
+      tab.addEventListener('keydown', function (e) {
+        var k = e.key, n = tabs.length;
+        if (k === 'ArrowRight' || k === 'ArrowLeft' || k === 'Home' || k === 'End') {
+          e.preventDefault();
+          select(tabs[k === 'Home' ? 0 : k === 'End' ? n - 1 : (i + (k === 'ArrowRight' ? 1 : n - 1)) % n], true);
+        }
+      });
+    });
+    var current = tabs.filter(function (t) { return t.getAttribute('aria-selected') === 'true'; })[0] || tabs[0];
+    if (current) select(current, false);
+  });
+
   // Forest fire snapshot: the project's rules (density 0.6, p = 0.5, 8 neighbours, wind 0.9,
   // ember jump 0.5, firebreak rows 30 to 34), wind blowing south, fixed seed.
   var canvases = document.querySelectorAll('canvas.fire-canvas');
