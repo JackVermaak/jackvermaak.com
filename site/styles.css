@@ -229,6 +229,9 @@ figcaption { font-size: 14px; color: var(--muted); margin-top: 14px; line-height
 .chain li + li::before { content: "\2192"; margin: 0 8px 0 -3px; color: var(--muted); }
 .chain li + li { margin-left: 8px; border-left-width: 1px; }
 .chain li.hi { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+/* Inside write-ups, keep the general list indent and item spacing off the diagram */
+.prose .chain { padding-left: 0; }
+.prose .chain li + li { margin-top: 0; }
 
 .table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
 table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
