@@ -155,7 +155,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
 .chip { font: 500 13px/1 var(--mono); padding: 9px 12px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; }
 .chip:hover { color: var(--ink); border-color: var(--muted); }
-.chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.chip[aria-pressed="true"], .chip[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 .chip .n { opacity: .65; margin-left: 4px; }
 
 /* Experience timeline */
@@ -325,3 +325,16 @@ tr:last-child td { border-bottom: 0; }
 .about-article .spec > img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-bottom: 1px solid var(--line); }
 @media (max-width: 900px) { .about-article .spec > img { max-height: 520px; object-position: 50% 30%; } }
 @media (max-width: 900px) { .about-article .spec { order: 0; } }
+
+/* Collapsible log with week tabs (night shift page) */
+.log { margin-top: 40px; }
+.log summary { list-style: none; cursor: pointer; display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 14px; }
+.log summary::-webkit-details-marker { display: none; }
+.log summary h2 { margin: 0; display: inline-flex; align-items: baseline; gap: 10px; }
+.log summary h2::before { content: "\25B8"; font: 400 15px/1 var(--mono); color: var(--muted); transition: transform .15s; display: inline-block; }
+.log[open] summary h2::before { transform: rotate(90deg); }
+.log summary:hover h2 { color: var(--accent); }
+.log .tabs { margin: 18px 0 14px; }
+.log [role="tabpanel"] + [role="tabpanel"] { margin-top: 14px; }
+.log [role="tabpanel"][hidden] { display: none; }
+.log .tabs .chip .n { margin-left: 8px; }
