@@ -449,7 +449,18 @@ NIGHTLY = [
  ('2026-12-04', '4&ndash;5 Dec, night', 1, 'The model comparison ran again. Re-scored the next day, gpt-oss and Qwen together caught 13 of 18 planted and real bugs, every bug any model caught, so I dropped Gemma, the third model.'),
  ('2026-12-06', '6 Dec, night', 0, 'Ended after 33 minutes: the planner wrote its task files in the wrong format and then moved them where they were not found. The night shift now repairs the format, retries planning, and has hand-written fallback tasks.'),
  ('2026-12-06', '6 Dec, daytime test', 2, 'The first run that planned its own tasks start to finish. My review found two bugs no check caught, so I added invariant tests, an attacking reviewer and a checklist of every bug that has got through. On its first run, the invariant test found a third bug nobody had spotted.'),
- ('2026-12-07', '7 Dec, 00:24&ndash;09:07', 5, 'The first full night. It fixed the bugs from my review, then planned and built movement, doors, time costs for actions and a noise table. Planning took 4.5 of the 8.7 hours: most rejected tasks depended on an earlier one that had failed. The blind testers caught nothing.'),
+ ('2026-12-07', '7 Dec, 00:24&ndash;09:07', 5, 'The first full night. It fixed the bugs from my review, then planned and built four new features from the roadmap. Planning took 4.5 of the 8.7 hours: most rejected tasks depended on an earlier one that had failed. The blind testers caught nothing.'),
+ ('2026-12-08', '8&ndash;9 Dec, night', 10, 'Finished the second roadmap phase: 7 tasks it planned itself, plus my review fixes and a fallback task. The first night the attacker earned its keep: it sent 3 tasks back with concrete ways to break them, and all three were fixed the same night.'),
+ ('2026-12-09', '9 Dec, daytime test', '&ndash;', 'Which checks find real bugs? 12 bugs that had passed their original tests, plus clean versions. The blind testers caught 2 of 11, so I dropped them; the attacker named the right bug in 9 of 11. Together, the attacker and the current test suite catch all 12.'),
+ ('2026-12-09', '9&ndash;10 Dec, night', 2, 'One task parked because its spec changed something an earlier task&rsquo;s test relied on. The planner then planned three tasks on top of the parked one, and nothing could run after 02:00: about 8 hours lost. Now anything that depends on a parked task is parked too.'),
+ ('2026-12-10', '10 Dec, morning', 0, 'The new parking worked, but the planner rewrote the same broken task three times. Its failure notes were the last 80 lines of test output, which held only passing tests. The notes now quote the failing tests.'),
+ ('2026-12-10', '10&ndash;11 Dec, benchmark', '&ndash;', 'A coding benchmark: 10 finished tasks replayed from the commit each started at, scored by hidden tests written later. Qwen4 wrote bug-free code for 5 of 7 scored tasks, Qwen3.6 for 3, at about 1.8 times the time, so the coder moved to Qwen4. The original nights managed 0 of 7, so the pipeline&rsquo;s own improvements were worth 3.'),
+ ('2026-12-11', '11 Dec, daytime', 3, 'The first run with Qwen4 as the coder. The planner fixes worked: blocked tasks were parked automatically, and a feature that had failed four times on earlier runs got done.'),
+ ('2026-12-11', '11&ndash;12 Dec, benchmark', '&ndash;', 'Qwen4 against the older models as planner and attacker. As attackers both named the right bug in 10 of 11; Qwen4 sent more real problems back and raised no false alarms, so the planner and attacker moved to Qwen4 too. A parser bug had first scored gpt-oss lower: it wrote its verdict in backticks.'),
+ ('2026-12-12', '12 Dec, daytime', 8, 'The best run so far, with Qwen4 planning, coding and attacking: the planner kept all 8 of its tasks and 7 were built on the first try. Three tasks got no attack review because their prompts were too long to pass to the model the way it was called; they are now sent another way.'),
+ ('2026-12-12', '12 Dec, evening', 3, 'Three tasks, all first try. Planning took 2.5 of the 3.6 hours, and the planner kept retrying after it had rightly said nothing was left to plan. It now stops.'),
+ ('2026-12-12', '12&ndash;13 Dec, night', 5, 'A whole roadmap phase in one night: 5 tasks, all first try, 2,200 tests. The evening&rsquo;s planner fix was not used, because changes merged on GitHub only reach the PC with a pull, so the night shift now updates itself before it starts.'),
+ ('2026-12-15', '15 Dec, benchmark', '&ndash;', 'The night shift against a plain loop that gives the same prompt to a fresh agent until the tests pass, with the same model and 10 tasks. The plain loop was fastest, at 4.8 minutes a task, and wrote bug-free code for 5 of 8 scored tasks; the night shift without its attacker managed 6, and with it all 8, at about three times the plain loop&rsquo;s time. One run each, so one task either way is noise.'),
 ]
 
 def nightly_log():
@@ -481,32 +492,32 @@ def nightshift(root):
 <p class="chain-label">Plan</p>
 <ul class="chain"><li class="hi">Roadmap</li><li>Planner</li><li>Task check</li></ul>
 <p class="chain-label">Build</p>
-<ul class="chain"><li>Coder</li><li>Tests, types, lint</li><li>Code review</li><li>Attacker</li><li>Blind testers</li></ul>
+<ul class="chain"><li>Coder</li><li>Tests, types, lint</li><li>Code review</li><li>Attacker</li></ul>
 <p class="chain-label">Morning</p>
 <ul class="chain"><li>Pull request</li><li>08:00 summary</li><li class="hi">My review</li></ul>
 <figcaption>One task through the night shift. The highlighted steps are mine; everything else runs on local models. A failed check sends the work back to the coder with notes, and after three failed tries the task is parked for me.</figcaption>
 </figure>
-<p>I am building a top-down zombie survival game on my own, and my PC sits idle every night. The night shift puts it to work: while I sleep, it plans tasks from my roadmap, writes the code, tests it, reviews it and opens one pull request for me to check in the morning. It uses only local models, so there is no cloud bill, and I wanted to find out what small models can really do.</p>
+<p>My PC sits idle every night, so I set out to make it write software for me while I sleep. The night shift plans tasks from a project's roadmap, writes the code, tests it, reviews it and opens one pull request for me to check in the morning. For now it works on a private TypeScript project of mine, which gives it a real and growing codebase. It uses only local models, so there is no cloud bill, and I wanted to find out what small models can really do.</p>
 <h2>How a night runs</h2>
 <ol>
 <li>A planner model turns the next roadmap item into tasks: a spec, an acceptance test and a reference solution for each. A task only counts if its test fails on today's code and passes with the reference.</li>
 <li>The coder writes the code. Every test, the type check and lint must pass, and it may only change the files its task allows.</li>
-<li>A reviewer checks the code against the spec. A second model, an attacker, gets the full source and tries to break the project's design rules.</li>
-<li>Two blind testers write their own tests from the spec without seeing the code, and two judges decide whether a failing test means the code or the tester is wrong.</li>
+<li>A reviewer checks the code against the spec. An attacker then gets the full source and tries to break the project's design rules; a real way to break it sends the task back to the coder.</li>
 <li>At 08:00 my phone gets a summary, with any questions the night shift could not decide.</li>
 </ol>
-<p>The models are Qwen3.6-35B-A3B and gpt-oss-20b, run with llama.cpp on an RTX 5070 Ti with 16 GB. Only one fits at a time, so a Windows launcher swaps them when a step needs the other one.</p>
+<p>The planner, coder, reviewer and attacker all run on Qwen4-35B-A3B, and gpt-oss-20b checks each new spec, with llama.cpp on an RTX 5070 Ti with 16 GB. Only one model fits at a time, so a Windows launcher swaps them when a step needs the other one. The coder, planner and attacker were each chosen by a benchmark on this project&rsquo;s own tasks, listed in the log.</p>
 {nightly_log()}
 <h2>What broke, and what I changed</h2>
-<p><strong>Passing tests are not enough.</strong> Green tests and an AI reviewer's approval let 10 bugs through to my morning review. I log each one with how it was found and turn it into a permanent check: a test where possible, otherwise an item on a checklist that the planner and reviewers must go through.</p>
-<p><strong>Measure the checks, do not trust them.</strong> The blind testers caught 13 of 18 planted and real bugs in a controlled test, but none on real tasks, because rewriting a large file from a spec is too much for these models. A simple invariant test, which throws hundreds of random commands at the simulation, found a bug on its first run. I am now redesigning the testers rather than keeping them on faith.</p>
+<p><strong>Passing tests are not enough.</strong> Green tests and an AI reviewer's approval let 12 bugs through to my morning review. I log each one with how it was found and turn it into a permanent check: a test where possible, otherwise an item on a checklist that the planner and reviewers must go through.</p>
+<p><strong>Measure the checks, do not trust them.</strong> The blind testers looked good in an early test, but on 12 bugs from real tasks they caught 2 of 11, so I dropped them. The attacker named the right bug in 10 of 11. A simple invariant test, which throws thousands of random commands at the core logic, found a bug on its first run.</p>
+<p><strong>Compare against the simple option.</strong> A plain loop that just retries until the tests pass got 5 of 8 benchmark tasks bug-free in a third of the time. The night shift's extra checks took that to 8 of 8. The difference is real, but smaller than I had assumed, and most of it comes from one check: the attacker.</p>
 <p><strong>Be strict about behaviour, lenient about format.</strong> Several failures came from my own checks rejecting good work over formatting: a file marker, a bold verdict line, strict type checks on throwaway test code. The night shift now repairs format and stays strict about what the code does.</p>
 <h2>How I built it</h2>
 <p>I designed the night shift and built it with Claude, Anthropic's AI model, as my coding agent; Claude wrote most of the code. I set up and benchmark the hardware, review every pull request, read the logs after each night and decide what changes next.</p>
 <h2>Next steps</h2>
-<p>Planning one task at a time, with the planner running the same checks on its own tasks before handing them over. Testing the blind testers against deliberately broken code to decide whether they stay. Later, a public version called Graveshift that anyone can run on their own PC.</p>'''
-    facts = [('Year', '2026'), ('Type', 'Personal project'), ('Status', 'In progress'), ('Models', 'Qwen3.6-35B-A3B, gpt-oss-20b'), ('Runs on', 'llama.cpp, Windows and WSL'), ('GPU', 'RTX 5070 Ti, 16 GB'),
-             ('So far', '8 runs, 21 tasks done, 95% first try'), ('Tests', '723 passing'), ('Electricity', 'About &euro;0.13 a night for the GPU'), ('Code', 'Private for now')]
+<p>Running the comparison with the plain loop again, since one run per task can swing by a task. Then a write-up of what makes an unattended coding pipeline work on a 16 GB card, with the measurements behind each decision, and a public repository so others can rerun the benchmarks on their own projects. Planning is still the slowest step, at up to 90 minutes for a single draft.</p>'''
+    facts = [('Year', '2026'), ('Type', 'Personal project'), ('Status', 'In progress'), ('Models', 'Qwen4-35B-A3B, gpt-oss-20b'), ('Runs on', 'llama.cpp, Windows and WSL'), ('GPU', 'RTX 5070 Ti, 16 GB'),
+             ('So far', f'{len(NIGHTLY)} runs, 52 tasks done, 83% first try'), ('Tests', '2,200 passing'), ('Electricity', 'About &euro;0.13 a night for the GPU'), ('Code', 'Private for now')]
     return proj(root, 7, 'An agent pipeline that plans, writes, tests and reviews code overnight on my own PC, using only local AI models.', facts, body)
 
 def notfound(root):
