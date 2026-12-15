@@ -449,7 +449,7 @@ NIGHTLY = [
  ('2026-12-04', '4&ndash;5 Dec, night', 1, 'The model comparison ran again. Re-scored the next day, gpt-oss and Qwen together caught 13 of 18 planted and real bugs, every bug any model caught, so I dropped Gemma, the third model.'),
  ('2026-12-06', '6 Dec, night', 0, 'Ended after 33 minutes: the planner wrote its task files in the wrong format and then moved them where they were not found. The night shift now repairs the format, retries planning, and has hand-written fallback tasks.'),
  ('2026-12-06', '6 Dec, daytime test', 2, 'The first run that planned its own tasks start to finish. My review found two bugs no check caught, so I added invariant tests, an attacking reviewer and a checklist of every bug that has got through. On its first run, the invariant test found a third bug nobody had spotted.'),
- ('2026-12-07', '7 Dec, 00:24&ndash;09:07', 5, 'The first full night. It fixed the bugs from my review, then planned and built movement, doors, time costs for actions and a noise table. Planning took 4.5 of the 8.7 hours: most rejected tasks depended on an earlier one that had failed. The blind testers caught nothing.'),
+ ('2026-12-07', '7 Dec, 00:24&ndash;09:07', 5, 'The first full night. It fixed the bugs from my review, then planned and built four new features from the roadmap. Planning took 4.5 of the 8.7 hours: most rejected tasks depended on an earlier one that had failed. The blind testers caught nothing.'),
 ]
 
 def nightly_log():
@@ -486,7 +486,7 @@ def nightshift(root):
 <ul class="chain"><li>Pull request</li><li>08:00 summary</li><li class="hi">My review</li></ul>
 <figcaption>One task through the night shift. The highlighted steps are mine; everything else runs on local models. A failed check sends the work back to the coder with notes, and after three failed tries the task is parked for me.</figcaption>
 </figure>
-<p>I am building a top-down zombie survival game on my own, and my PC sits idle every night. The night shift puts it to work: while I sleep, it plans tasks from my roadmap, writes the code, tests it, reviews it and opens one pull request for me to check in the morning. It uses only local models, so there is no cloud bill, and I wanted to find out what small models can really do.</p>
+<p>My PC sits idle every night, so I set out to make it write software for me while I sleep. The night shift plans tasks from a project's roadmap, writes the code, tests it, reviews it and opens one pull request for me to check in the morning. For now it works on a private TypeScript project of mine, which gives it a real and growing codebase. It uses only local models, so there is no cloud bill, and I wanted to find out what small models can really do.</p>
 <h2>How a night runs</h2>
 <ol>
 <li>A planner model turns the next roadmap item into tasks: a spec, an acceptance test and a reference solution for each. A task only counts if its test fails on today's code and passes with the reference.</li>
@@ -499,7 +499,7 @@ def nightshift(root):
 {nightly_log()}
 <h2>What broke, and what I changed</h2>
 <p><strong>Passing tests are not enough.</strong> Green tests and an AI reviewer's approval let 10 bugs through to my morning review. I log each one with how it was found and turn it into a permanent check: a test where possible, otherwise an item on a checklist that the planner and reviewers must go through.</p>
-<p><strong>Measure the checks, do not trust them.</strong> The blind testers caught 13 of 18 planted and real bugs in a controlled test, but none on real tasks, because rewriting a large file from a spec is too much for these models. A simple invariant test, which throws hundreds of random commands at the simulation, found a bug on its first run. I am now redesigning the testers rather than keeping them on faith.</p>
+<p><strong>Measure the checks, do not trust them.</strong> The blind testers caught 13 of 18 planted and real bugs in a controlled test, but none on real tasks, because rewriting a large file from a spec is too much for these models. A simple invariant test, which throws hundreds of random commands at the core logic, found a bug on its first run. I am now redesigning the testers rather than keeping them on faith.</p>
 <p><strong>Be strict about behaviour, lenient about format.</strong> Several failures came from my own checks rejecting good work over formatting: a file marker, a bold verdict line, strict type checks on throwaway test code. The night shift now repairs format and stays strict about what the code does.</p>
 <h2>How I built it</h2>
 <p>I designed the night shift and built it with Claude, Anthropic's AI model, as my coding agent; Claude wrote most of the code. I set up and benchmark the hardware, review every pull request, read the logs after each night and decide what changes next.</p>
