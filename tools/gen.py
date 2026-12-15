@@ -119,7 +119,7 @@ PROJECTS = [
  ('projects/battleships.html', '2024', 'University', 'Battleships',
   'Multiplayer Battleships over TCP, played in the terminal, rebuilt since the course with computer players and tests.',
   'Python &middot; asyncio &middot; TCP'),
- ('projects/night-shift.html', '2026', 'Personal', 'Night shift',
+ ('projects/graveshift.html', '2026', 'Personal', 'Graveshift',
   'An agent pipeline that plans, writes, tests and reviews code overnight on my own PC, using only local AI models.',
   'llama.cpp &middot; Qwen &middot; gpt-oss &middot; Bash'),
  ('/ograder/', '2026', 'Personal', 'O-Grader',
@@ -133,7 +133,7 @@ PROJECTS = [
   'TYPO3 v13 &middot; PHP &middot; Git'),
 ]
 
-DISPLAY = ['Night shift', 'synapse.nrw', 'Friction Forecast', 'O-Grader', 'Pico MixPad', 'Pico Latency Tester', 'Hydrogen-powered excavator',
+DISPLAY = ['Graveshift', 'synapse.nrw', 'Friction Forecast', 'O-Grader', 'Pico MixPad', 'Pico Latency Tester', 'Hydrogen-powered excavator',
            'Software-defined radio receiver', 'Forest fire spread simulation', 'Battleships', 'Virtual reality card game']
 SORTED = sorted(PROJECTS, key=lambda p: DISPLAY.index(p[3]))
 FEATURED = [p for p in PROJECTS if p[3] in ('Pico MixPad', 'Pico Latency Tester', 'Hydrogen-powered excavator')]
@@ -250,7 +250,7 @@ def about(root):
 <p class="lede">Engineering student, former ERP consultant and long-time boulderer.</p></div>
 <div class="prose">
 <p>I am Jack Vermaak, an Infotronic Systems Engineering student at Hochschule Rhein-Waal in Germany. The degree combines electronics, computer engineering and software.</p>
-<p>My main interest is where hardware and software meet: what runs on a microcontroller, what runs on a computer, and how the two communicate. Recent projects include a USB audio controller, a click-to-screen latency tester, a software radio receiver and the electrical system for a hydrogen-powered excavator. On the software side, I have built a 7-day bouldering conditions forecast and a site that shows Adam Ondra's ascents on his own grading scale. Most recently, I have been building a night shift for my PC: a pipeline in which local AI models plan, write, test and review code while I sleep.</p>
+<p>My main interest is where hardware and software meet: what runs on a microcontroller, what runs on a computer, and how the two communicate. Recent projects include a USB audio controller, a click-to-screen latency tester, a software radio receiver and the electrical system for a hydrogen-powered excavator. On the software side, I have built a 7-day bouldering conditions forecast and a site that shows Adam Ondra's ascents on his own grading scale. Most recently, I have been building Graveshift: a pipeline in which local AI models plan, write, test and review code on my PC while I sleep.</p>
 <p>I grew up in South Africa and spent two and a half years in Cape Town as a Workday ERP consultant before moving to Germany to study. That work taught me to gather requirements from clients, document processes, test changes carefully and resolve data problems.</p>
 <p>Outside of study and work, I have been bouldering for over 12 years, with several outdoor problems up to V11 (8A). My ascents are logged on <a href="{EIGHTA}" {EXT}>8a.nu &#8599;</a>.</p>
 </div></div>
@@ -440,14 +440,14 @@ def battleships(root):
     return proj(root, 6, 'Battleships for several players over a network, played in the terminal.', facts, body,
                 [('Code on GitHub', REPOS['Battleships'])])
 
-# The night shift's run log, oldest first. Add a line after each run; weeks (Monday to Sunday) and tabs follow.
+# Graveshift's run log, oldest first. Add a line after each run; weeks (Monday to Sunday) and tabs follow.
 NIGHTLY = [
  ('2026-12-02', '2 Dec, watched', 1, 'The first task passed every test and the AI review, yet I found two bugs reading it: the random number generator was not the algorithm the spec named, and nested random streams repeated each other.'),
  ('2026-12-03', '3 Dec, night', 8, 'The first unattended night: 8 tasks, 320 tests. Comparing the code with my own reference version found two gaps in my specs.'),
- ('2026-12-04', '4 Dec, night', 3, 'The planner added its first tasks and the night shift built one of them. The night stopped at 02:14 when loading a model took longer than a 30-second safety limit.'),
+ ('2026-12-04', '4 Dec, night', 3, 'The planner added its first tasks and Graveshift built one of them. The night stopped at 02:14 when loading a model took longer than a 30-second safety limit.'),
  ('2026-12-04', '4 Dec, early morning', 1, 'The first model comparison was mostly unreadable: the models wrote their file markers slightly differently and my parser was too strict.'),
  ('2026-12-04', '4&ndash;5 Dec, night', 1, 'The model comparison ran again. Re-scored the next day, gpt-oss and Qwen together caught 13 of 18 planted and real bugs, every bug any model caught, so I dropped Gemma, the third model.'),
- ('2026-12-06', '6 Dec, night', 0, 'Ended after 33 minutes: the planner wrote its task files in the wrong format and then moved them where they were not found. The night shift now repairs the format, retries planning, and has hand-written fallback tasks.'),
+ ('2026-12-06', '6 Dec, night', 0, 'Ended after 33 minutes: the planner wrote its task files in the wrong format and then moved them where they were not found. Graveshift now repairs the format, retries planning, and has hand-written fallback tasks.'),
  ('2026-12-06', '6 Dec, daytime test', 2, 'The first run that planned its own tasks start to finish. My review found two bugs no check caught, so I added invariant tests, an attacking reviewer and a checklist of every bug that has got through. On its first run, the invariant test found a third bug nobody had spotted.'),
  ('2026-12-07', '7 Dec, 00:24&ndash;09:07', 5, 'The first full night. It fixed the bugs from my review, then planned and built four new features from the roadmap. Planning took 4.5 of the 8.7 hours: most rejected tasks depended on an earlier one that had failed. The blind testers caught nothing.'),
  ('2026-12-08', '8&ndash;9 Dec, night', 10, 'Finished the second roadmap phase: 7 tasks it planned itself, plus my review fixes and a fallback task. The first night the attacker earned its keep: it sent 3 tasks back with concrete ways to break them, and all three were fixed the same night.'),
@@ -459,8 +459,8 @@ NIGHTLY = [
  ('2026-12-11', '11&ndash;12 Dec, benchmark', '&ndash;', 'Qwen4 against the older models as planner and attacker. As attackers both named the right bug in 10 of 11; Qwen4 sent more real problems back and raised no false alarms, so the planner and attacker moved to Qwen4 too. A parser bug had first scored gpt-oss lower: it wrote its verdict in backticks.'),
  ('2026-12-12', '12 Dec, daytime', 8, 'The best run so far, with Qwen4 planning, coding and attacking: the planner kept all 8 of its tasks and 7 were built on the first try. Three tasks got no attack review because their prompts were too long to pass to the model the way it was called; they are now sent another way.'),
  ('2026-12-12', '12 Dec, evening', 3, 'Three tasks, all first try. Planning took 2.5 of the 3.6 hours, and the planner kept retrying after it had rightly said nothing was left to plan. It now stops.'),
- ('2026-12-12', '12&ndash;13 Dec, night', 5, 'A whole roadmap phase in one night: 5 tasks, all first try, 2,200 tests. The evening&rsquo;s planner fix was not used, because changes merged on GitHub only reach the PC with a pull, so the night shift now updates itself before it starts.'),
- ('2026-12-15', '15 Dec, benchmark', '&ndash;', 'The night shift against a plain loop that gives the same prompt to a fresh agent until the tests pass, with the same model and 10 tasks. The plain loop was fastest, at 4.8 minutes a task, and wrote bug-free code for 5 of 8 scored tasks; the night shift without its attacker managed 6, and with it all 8, at about three times the plain loop&rsquo;s time. One run each, so one task either way is noise.'),
+ ('2026-12-12', '12&ndash;13 Dec, night', 5, 'A whole roadmap phase in one night: 5 tasks, all first try, 2,200 tests. The evening&rsquo;s planner fix was not used, because changes merged on GitHub only reach the PC with a pull, so Graveshift now updates itself before it starts.'),
+ ('2026-12-15', '15 Dec, benchmark', '&ndash;', 'Graveshift against a plain Ralph loop, with the same model and 10 tasks. The Ralph loop was fastest, at 4.8 minutes a task, and wrote bug-free code for 5 of 8 scored tasks; Graveshift without its attacker managed 6, and with it all 8, at about three times the Ralph loop&rsquo;s time. One run each, so one task either way is noise.'),
 ]
 
 def nightly_log():
@@ -495,28 +495,28 @@ def nightshift(root):
 <ul class="chain"><li>Coder</li><li>Tests, types, lint</li><li>Code review</li><li>Attacker</li></ul>
 <p class="chain-label">Morning</p>
 <ul class="chain"><li>Pull request</li><li>08:00 summary</li><li class="hi">My review</li></ul>
-<figcaption>One task through the night shift. The highlighted steps are mine; everything else runs on local models. A failed check sends the work back to the coder with notes, and after three failed tries the task is parked for me.</figcaption>
+<figcaption>One task through Graveshift. The highlighted steps are mine; everything else runs on local models. A failed check sends the work back to the coder with notes, and after three failed tries the task is parked for me.</figcaption>
 </figure>
-<p>My PC sits idle every night, so I set out to make it write software for me while I sleep. The night shift plans tasks from a project's roadmap, writes the code, tests it, reviews it and opens one pull request for me to check in the morning. For now it works on a private TypeScript project of mine, which gives it a real and growing codebase. It uses only local models, so there is no cloud bill, and I wanted to find out what small models can really do.</p>
+<p>My PC sits idle every night, so I set out to make it write software for me while I sleep. Graveshift plans tasks from a project's roadmap, writes the code, tests it, reviews it and opens one pull request for me to check in the morning. For now it works on a private TypeScript project of mine, which gives it a real and growing codebase. It uses only local models, so there is no cloud bill, and I wanted to find out what small models can really do.</p>
 <h2>How a night runs</h2>
 <ol>
 <li>A planner model turns the next roadmap item into tasks: a spec, an acceptance test and a reference solution for each. A task only counts if its test fails on today's code and passes with the reference.</li>
 <li>The coder writes the code. Every test, the type check and lint must pass, and it may only change the files its task allows.</li>
 <li>A reviewer checks the code against the spec. An attacker then gets the full source and tries to break the project's design rules; a real way to break it sends the task back to the coder.</li>
-<li>At 08:00 my phone gets a summary, with any questions the night shift could not decide.</li>
+<li>At 08:00 my phone gets a summary, with any questions Graveshift could not decide.</li>
 </ol>
-<p>The planner, coder, reviewer and attacker all run on Qwen4-35B-A3B, and gpt-oss-20b checks each new spec, with llama.cpp on an RTX 5070 Ti with 16 GB. Only one model fits at a time, so a Windows launcher swaps them when a step needs the other one. The coder, planner and attacker were each chosen by a benchmark on this project&rsquo;s own tasks, listed in the log.</p>
+<p>The planner, coder, reviewer and attacker all run on Qwen4-35B-A3B, and gpt-oss-20b checks each new spec, with llama.cpp on an RTX 5070 Ti. Only one model fits at a time, so a Windows launcher swaps them when a step needs the other one. The coder, planner and attacker were each chosen by a benchmark on this project&rsquo;s own tasks, listed in the log.</p>
 {nightly_log()}
 <h2>What broke, and what I changed</h2>
 <p><strong>Passing tests are not enough.</strong> Green tests and an AI reviewer's approval let 12 bugs through to my morning review. I log each one with how it was found and turn it into a permanent check: a test where possible, otherwise an item on a checklist that the planner and reviewers must go through.</p>
 <p><strong>Measure the checks, do not trust them.</strong> The blind testers looked good in an early test, but on 12 bugs from real tasks they caught 2 of 11, so I dropped them. The attacker named the right bug in 10 of 11. A simple invariant test, which throws thousands of random commands at the core logic, found a bug on its first run.</p>
-<p><strong>Compare against the simple option.</strong> A plain loop that just retries until the tests pass got 5 of 8 benchmark tasks bug-free in a third of the time. The night shift's extra checks took that to 8 of 8. The difference is real, but smaller than I had assumed, and most of it comes from one check: the attacker.</p>
-<p><strong>Be strict about behaviour, lenient about format.</strong> Several failures came from my own checks rejecting good work over formatting: a file marker, a bold verdict line, strict type checks on throwaway test code. The night shift now repairs format and stays strict about what the code does.</p>
+<p><strong>Compare against the simple option.</strong> A plain Ralph loop got 5 of 8 benchmark tasks bug-free in a third of the time. Graveshift's extra checks took that to 8 of 8. The difference is real, but smaller than I had assumed, and most of it comes from one check: the attacker.</p>
+<p><strong>Be strict about behaviour, lenient about format.</strong> Several failures came from my own checks rejecting good work over formatting: a file marker, a bold verdict line, strict type checks on throwaway test code. Graveshift now repairs format and stays strict about what the code does.</p>
 <h2>How I built it</h2>
-<p>I designed the night shift and built it with Claude, Anthropic's AI model, as my coding agent; Claude wrote most of the code. I set up and benchmark the hardware, review every pull request, read the logs after each night and decide what changes next.</p>
+<p>I designed Graveshift and built it with Claude Opus 5.5 as my coding agent; it wrote most of the code. I set up and benchmark the hardware, review every pull request, read the logs after each night and decide what changes next.</p>
 <h2>Next steps</h2>
-<p>Running the comparison with the plain loop again, since one run per task can swing by a task. Then a write-up of what makes an unattended coding pipeline work on a 16 GB card, with the measurements behind each decision, and a public repository so others can rerun the benchmarks on their own projects. Planning is still the slowest step, at up to 90 minutes for a single draft.</p>'''
-    facts = [('Year', '2026'), ('Type', 'Personal project'), ('Status', 'In progress'), ('Models', 'Qwen4-35B-A3B, gpt-oss-20b'), ('Runs on', 'llama.cpp, Windows and WSL'), ('GPU', 'RTX 5070 Ti, 16 GB'),
+<p>Measuring each part of the pipeline against simpler alternatives and keeping only what earns its place, then publishing Graveshift and its benchmarks so others can run them on their own projects and hardware.</p>'''
+    facts = [('Year', '2026'), ('Type', 'Personal project'), ('Status', 'In progress'), ('Models', 'Qwen4-35B-A3B, gpt-oss-20b'), ('Runs on', 'llama.cpp, Windows and WSL'), ('GPU', 'RTX 5070 Ti'),
              ('So far', f'{len(NIGHTLY)} runs, 52 tasks done, 83% first try'), ('Tests', '2,200 passing'), ('Electricity', 'About &euro;0.13 a night for the GPU'), ('Code', 'Private for now')]
     return proj(root, 7, 'An agent pipeline that plans, writes, tests and reviews code overnight on my own PC, using only local AI models.', facts, body)
 
@@ -537,7 +537,7 @@ PAGES = [
  page('projects/sdr-receiver.html', 'Software-defined radio receiver | Jack Vermaak', 'A 4-PAM software radio receiver in MATLAB.', 'Projects', sdr),
  page('projects/fire-simulation.html', 'Forest fire spread simulation | Jack Vermaak', 'A wildfire spread model in Python.', 'Projects', fire),
  page('projects/vr-card-game.html', 'Virtual reality card game | Jack Vermaak', 'A VR card duel game built in Unity.', 'Projects', vr),
- page('projects/night-shift.html', 'Night shift | Jack Vermaak', 'An agent pipeline that builds and tests code overnight with local AI models.', 'Projects', nightshift),
+ page('projects/graveshift.html', 'Graveshift | Jack Vermaak', 'An agent pipeline that builds and tests code overnight with local AI models.', 'Projects', nightshift),
  page('projects/battleships.html', 'Battleships | Jack Vermaak', 'A multiplayer Battleships game over TCP in Python, with computer players.', 'Projects', battleships),
  page('404.html', 'Page not found | Jack Vermaak', 'This page does not exist.', None, notfound, indexed=False),
 ]
