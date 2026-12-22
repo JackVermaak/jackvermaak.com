@@ -460,7 +460,11 @@ NIGHTLY = [
  ('2026-12-12', '12 Dec, daytime', 8, 'The best run so far, with Qwen4 planning, coding and attacking: the planner kept all 8 of its tasks and 7 were built on the first try. Three tasks got no attack review because their prompts were too long to pass to the model the way it was called; they are now sent another way.'),
  ('2026-12-12', '12 Dec, evening', 3, 'Three tasks, all first try. Planning took 2.5 of the 3.6 hours, and the planner kept retrying after it had rightly said nothing was left to plan. It now stops.'),
  ('2026-12-12', '12&ndash;13 Dec, night', 5, 'A whole roadmap phase in one night: 5 tasks, all first try, 2,200 tests. The evening&rsquo;s planner fix was not used, because changes merged on GitHub only reach the PC with a pull, so Graveshift now updates itself before it starts.'),
- ('2026-12-15', '15 Dec, benchmark', '&ndash;', 'Graveshift against a plain Ralph loop, with the same model and 10 tasks. The Ralph loop was fastest, at 4.8 minutes a task, and wrote bug-free code for 5 of 8 scored tasks; Graveshift without its attacker managed 6, and with it all 8, at about three times the Ralph loop&rsquo;s time. One run each, so one task either way is noise.'),
+ ('2026-12-15', '15 Dec, benchmark', '&ndash;', 'Graveshift against a plain Ralph loop, with the same model and 10 tasks. The Ralph loop was fastest, at 4.8 minutes a task, and wrote bug-free code for 5 of 8 scored tasks; Graveshift without its attacker managed 6, and with it all 8, at about three times the Ralph loop&rsquo;s time. The 8 of 8 did not repeat in later runs.'),
+ ('2026-12-15', '15 Dec, daytime', 1, 'One fix from my review, first try in 13 minutes. The planner found nothing left on the roadmap and stopped.'),
+ ('2026-12-16', '16 Dec, benchmark', '&ndash;', 'The same comparison again, after a first attempt ended in a blue screen an hour in. This time the plain Ralph loop got 7 of 8 and Graveshift 6, with or without its attacker. Every bug the attacker setups let through had come back as a question, and questions never sent work back.'),
+ ('2026-12-16', '16 Dec, afternoon benchmark', '&ndash;', 'A Ralph loop plus the attacker, with its questions now sending work back too: 12 of 16 bug-free, against 8 of 16 for the plain loop.'),
+ ('2026-12-16', '16&ndash;17 Dec, benchmark', '&ndash;', 'That simpler setup against the full pipeline: 14 of 16 bug-free against 11 of 16, at 14.8 minutes a task instead of 19.5.'),
 ]
 
 def nightly_log():
@@ -510,14 +514,14 @@ def nightshift(root):
 <h2>What broke, and what I changed</h2>
 <p><strong>Passing tests are not enough.</strong> Green tests and an AI reviewer's approval let 12 bugs through to my morning review. I log each one with how it was found and turn it into a permanent check: a test where possible, otherwise an item on a checklist that the planner and reviewers must go through.</p>
 <p><strong>Measure the checks, do not trust them.</strong> The blind testers looked good in an early test, but on 12 bugs from real tasks they caught 2 of 11, so I dropped them. The attacker named the right bug in 10 of 11. A simple invariant test, which throws thousands of random commands at the core logic, found a bug on its first run.</p>
-<p><strong>Compare against the simple option.</strong> A plain Ralph loop got 5 of 8 benchmark tasks bug-free in a third of the time. Graveshift's extra checks took that to 8 of 8. The difference is real, but smaller than I had assumed, and most of it comes from one check: the attacker.</p>
+<p><strong>Compare against the simple option, more than once.</strong> In the first comparison my full pipeline beat a plain Ralph loop 8 to 5 on 8 benchmark tasks. Over repeated runs the gap shrank to 25 of 32 against 20 of 32, at about three times the time per task. The best setup was simpler than mine: a Ralph loop plus the attacker, with the attacker's questions also sending work back, got 26 of 32.</p>
 <p><strong>Be strict about behaviour, lenient about format.</strong> Several failures came from my own checks rejecting good work over formatting: a file marker, a bold verdict line, strict type checks on throwaway test code. Graveshift now repairs format and stays strict about what the code does.</p>
 <h2>How I built it</h2>
 <p>I designed Graveshift and built it with Claude Opus 5.5 as my coding agent; it wrote most of the code. I set up and benchmark the hardware, review every pull request, read the logs after each night and decide what changes next.</p>
 <h2>Next steps</h2>
 <p>Measuring each part of the pipeline against simpler alternatives and keeping only what earns its place, then publishing Graveshift and its benchmarks so others can run them on their own projects and hardware.</p>'''
     facts = [('Year', '2026'), ('Type', 'Personal project'), ('Status', 'In progress'), ('Models', 'Qwen4-35B-A3B, gpt-oss-20b'), ('Runs on', 'llama.cpp, Windows and WSL'), ('GPU', 'RTX 5070 Ti'),
-             ('So far', f'{len(NIGHTLY)} runs, 52 tasks done, 83% first try'), ('Tests', '2,200 passing'), ('Electricity', 'About &euro;0.13 a night for the GPU'), ('Code', 'Private for now')]
+             ('So far', f'{len(NIGHTLY)} runs, 53 tasks done, 83% first try'), ('Tests', '2,200 passing'), ('Electricity', 'About &euro;0.13 a night for the GPU'), ('Code', 'Private for now')]
     return proj(root, 7, 'An agent pipeline that plans, writes, tests and reviews code overnight on my own PC, using only local AI models.', facts, body)
 
 def notfound(root):
