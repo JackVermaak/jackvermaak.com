@@ -465,6 +465,9 @@ NIGHTLY = [
  ('2026-12-16', '16 Dec, benchmark', '&ndash;', 'The same comparison again, after a first attempt ended in a blue screen an hour in. This time the plain Ralph loop got 7 of 8 and Graveshift 6, with or without its attacker. Every bug the attacker setups let through had come back as a question, and questions never sent work back.'),
  ('2026-12-16', '16 Dec, afternoon benchmark', '&ndash;', 'A Ralph loop plus the attacker, with its questions now sending work back too: 12 of 16 bug-free, against 8 of 16 for the plain loop.'),
  ('2026-12-16', '16&ndash;17 Dec, benchmark', '&ndash;', 'That simpler setup against the full pipeline: 14 of 16 bug-free against 11 of 16, at 14.8 minutes a task instead of 19.5.'),
+ ('2026-12-22', '22&ndash;23 Dec, benchmark', '&ndash;', 'What is planning worth? The same tasks again, with the spec or its test taken away. The result was void: the coders found the missing files in the git history. It showed because builds given a single roadmap line passed tests for names they had never been told.'),
+ ('2026-12-23', '23&ndash;24 Dec, benchmark', '&ndash;', 'The planning benchmark again, with the history removed. Bug-free builds: 9 of 15 from the spec alone and 7 of 15 from a roadmap line, against 19 of 30 with the spec and its test in earlier runs. That is too close to call, but two of the roadmap-line builds never connected what they built, so the planner stays.'),
+ ('2026-12-25', '25&ndash;26 Dec, 28 hours', 0, 'The planner ran out of time before it had written a task, and Graveshift took that for an empty roadmap, so nothing was built. The benchmark queued behind it did finish: the simplified pipeline, without the code review, and the Ralph loop with the attacker each got 41 of 48 bug-free.'),
 ]
 
 def nightly_log():
@@ -496,7 +499,7 @@ def nightshift(root):
 <p class="chain-label">Plan</p>
 <ul class="chain"><li class="hi">Roadmap</li><li>Planner</li><li>Task check</li></ul>
 <p class="chain-label">Build</p>
-<ul class="chain"><li>Coder</li><li>Tests, types, lint</li><li>Code review</li><li>Attacker</li></ul>
+<ul class="chain"><li>Coder</li><li>Tests, types, lint</li><li>Attacker</li></ul>
 <p class="chain-label">Morning</p>
 <ul class="chain"><li>Pull request</li><li>08:00 summary</li><li class="hi">My review</li></ul>
 <figcaption>One task through Graveshift. The highlighted steps are mine; everything else runs on local models. A failed check sends the work back to the coder with notes, and after three failed tries the task is parked for me.</figcaption>
@@ -506,20 +509,20 @@ def nightshift(root):
 <ol>
 <li>A planner model turns the next roadmap item into tasks: a spec, an acceptance test and a reference solution for each. A task only counts if its test fails on today's code and passes with the reference.</li>
 <li>The coder writes the code. Every test, the type check and lint must pass, and it may only change the files its task allows.</li>
-<li>A reviewer checks the code against the spec. An attacker then gets the full source and tries to break the project's design rules; a real way to break it sends the task back to the coder.</li>
+<li>An attacker gets the full source and tries to break the project's design rules. A real way to break it sends the task back to the coder, and so does a question that comes with a concrete scenario.</li>
 <li>At 08:00 my phone gets a summary, with any questions Graveshift could not decide.</li>
 </ol>
-<p>The planner, coder, reviewer and attacker all run on Qwen4-35B-A3B, and gpt-oss-20b checks each new spec, with llama.cpp on an RTX 5070 Ti. Only one model fits at a time, so a Windows launcher swaps them when a step needs the other one. The coder, planner and attacker were each chosen by a benchmark on this project&rsquo;s own tasks, listed in the log.</p>
+<p>The planner, coder and attacker all run on Qwen4-35B-A3B, and gpt-oss-20b checks each new spec, with llama.cpp on an RTX 5070 Ti. Only one model fits at a time, so a Windows launcher swaps them when a step needs the other one. The coder, planner and attacker were each chosen by a benchmark on this project&rsquo;s own tasks, listed in the log.</p>
 {nightly_log()}
 <h2>What broke, and what I changed</h2>
 <p><strong>Passing tests are not enough.</strong> Green tests and an AI reviewer's approval let 12 bugs through to my morning review. I log each one with how it was found and turn it into a permanent check: a test where possible, otherwise an item on a checklist that the planner and reviewers must go through.</p>
 <p><strong>Measure the checks, do not trust them.</strong> The blind testers looked good in an early test, but on 12 bugs from real tasks they caught 2 of 11, so I dropped them. The attacker named the right bug in 10 of 11. A simple invariant test, which throws thousands of random commands at the core logic, found a bug on its first run.</p>
-<p><strong>Compare against the simple option, more than once.</strong> In the first comparison my full pipeline beat a plain Ralph loop 8 to 5 on 8 benchmark tasks. Over repeated runs the gap shrank to 25 of 32 against 20 of 32, at about three times the time per task. The best setup was simpler than mine: a Ralph loop plus the attacker, with the attacker's questions also sending work back, got 26 of 32.</p>
+<p><strong>Compare against the simple option, more than once.</strong> In the first comparison my full pipeline beat a plain Ralph loop 8 to 5 on 8 benchmark tasks. Over repeated runs the gap shrank to 25 of 32 against 20 of 32, at about three times the time per task. Adding just the attacker to the loop, with its questions also sending work back, made it as good as the full pipeline: 78 of 96. So I dropped the code review and gave the pipeline the same change. Run side by side, the two now tie at 41 of 48 each.</p>
 <p><strong>Be strict about behaviour, lenient about format.</strong> Several failures came from my own checks rejecting good work over formatting: a file marker, a bold verdict line, strict type checks on throwaway test code. Graveshift now repairs format and stays strict about what the code does.</p>
 <h2>How I built it</h2>
 <p>I designed Graveshift and built it with Claude Opus 5.5 as my coding agent; it wrote most of the code. I set up and benchmark the hardware, review every pull request, read the logs after each night and decide what changes next.</p>
 <h2>Next steps</h2>
-<p>Measuring each part of the pipeline against simpler alternatives and keeping only what earns its place, then publishing Graveshift and its benchmarks so others can run them on their own projects and hardware.</p>'''
+<p>Running the simplified pipeline on real work, then publishing Graveshift and its benchmarks so others can run them on their own projects and hardware.</p>'''
     facts = [('Year', '2026'), ('Type', 'Personal project'), ('Status', 'In progress'), ('Models', 'Qwen4-35B-A3B, gpt-oss-20b'), ('Runs on', 'llama.cpp, Windows and WSL'), ('GPU', 'RTX 5070 Ti'),
              ('So far', f'{len(NIGHTLY)} runs, 53 tasks done, 83% first try'), ('Tests', '2,200 passing'), ('Electricity', 'About &euro;0.13 a night for the GPU'), ('Code', 'Private for now')]
     return proj(root, 7, 'An agent pipeline that plans, writes, tests and reviews code overnight on my own PC, using only local AI models.', facts, body)
